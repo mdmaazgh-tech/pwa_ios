@@ -4,6 +4,7 @@ import Navbar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import StyledJsxRegistry from "./styled-jsx-registry";
 import { Toaster } from 'react-hot-toast';
+import ServiceWorkerRegister from "../components/ServiceWorkerRegister";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,9 +16,23 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// export const metadata = {
+//   title: "Bimqubator ",
+//   description: "Engineering Service Consultants for Building Excellence",
+// };
+
 export const metadata = {
-  title: "Bimqubator ",
+  title: "Bimqubator",
   description: "Engineering Service Consultants for Building Excellence",
+  applicationName: "Bimqubator",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "Bimqubator",
+  },
+  icons: {
+    apple: "/Bimqubator.png",
+  },
 };
 
 export default function RootLayout({ children }) {
@@ -27,6 +42,8 @@ export default function RootLayout({ children }) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body suppressHydrationWarning className="min-h-full flex flex-col max-w-[1700px] mx-auto">
+       
+       <ServiceWorkerRegister />
         <Toaster 
           position="top-right" 
           toastOptions={{
