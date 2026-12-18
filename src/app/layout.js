@@ -24,6 +24,7 @@ const geistMono = Geist_Mono({
 export const metadata = {
   title: "Bimqubator",
   description: "Engineering Service Consultants for Building Excellence",
+  manifest: "/manifest.json",
   applicationName: "Bimqubator",
   appleWebApp: {
     capable: true,
